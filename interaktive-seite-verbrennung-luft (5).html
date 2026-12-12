@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verbrennung und Luft - Interaktive Übungen</title>
+<style>
+:root{--bg:#fff;--fg:#111;--line:#222;--soft:#f4f4f4;--ok:#176b2c;--bad:#9c1d1d}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:Aptos,Arial,sans-serif;font-size:18px;line-height:1.45}
+header,main{max-width:900px;margin:auto;padding:24px} header{border-bottom:2px solid var(--line)}
+h1{font-size:30px;margin:0 0 8px} h2{font-size:24px;margin:26px 0 8px} h3{font-size:20px;margin:0 0 10px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.tab,button{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;color:#111;border-radius:8px;padding:10px 14px;cursor:pointer}.tab.active,button:hover{background:#111;color:#fff}
+.level{display:none}.level.active{display:block}.card{border:2px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}.answers{display:grid;gap:8px;margin:12px 0}.answer{text-align:left;font-weight:400}
+.feedback{font-weight:700;min-height:28px;margin-top:8px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.help{display:none;margin-top:12px;padding:14px;border-left:5px solid #555;background:var(--soft)}.help.show{display:block}
+input[type=text],textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:6px;padding:10px;margin:8px 0}textarea{min-height:110px}
+.score{position:sticky;top:0;background:#fff;border:2px solid var(--line);padding:10px 14px;border-radius:8px;z-index:2}.small{font-size:15px}.key{font-weight:700}
+footer{max-width:900px;margin:auto;padding:24px;border-top:2px solid var(--line);font-size:15px}
+@media(max-width:600px){body{font-size:16px}header,main{padding:16px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Verbrennung und Luft</h1>
+<p>Interaktive Übungen für Chemie, Klasse 8, Realschule</p>
+<nav aria-label="Niveau wählen">
+<button class="tab active" data-level="a">Niveau A - Grundlagen</button>
+<button class="tab" data-level="b">Niveau B - Aufbau</button>
+<button class="tab" data-level="c">Niveau C - Erweiterung</button>
+</nav>
+</header>
+<main>
+<p class="score" aria-live="polite">Punkte: <span id="score">0</span> / <span id="total">0</span></p>
+
+<section id="a" class="level active">
+<h2>Niveau A - Grundlagen</h2>
+<p>Wähle bei jeder Aufgabe eine Antwort. Nutze die Hilfe nur, wenn du sie brauchst.</p>
+
+<article class="card" data-answer="0"><h3>Aufgabe A1: Was braucht ein Feuer?</h3>
+<div class="answers">
+<button class="answer">Brennstoff, Sauerstoff und Zündtemperatur</button><button class="answer">Nur Brennstoff</button><button class="answer">Nur Sauerstoff</button><button class="answer">Wasser und Stickstoff</button>
+</div><button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Merke:</span> Ein Feuer braucht drei Dinge: Brennstoff, Sauerstoff und eine ausreichend hohe Temperatur.</div><p class="feedback"></p></article>
+
+<article class="card" data-answer="1"><h3>Aufgabe A2: Wie ist Luft zusammengesetzt?</h3>
+<div class="answers">
+<button class="answer">78 % Sauerstoff und 21 % Stickstoff</button><button class="answer">78 % Stickstoff und 21 % Sauerstoff</button><button class="answer">50 % Stickstoff und 50 % Sauerstoff</button><button class="answer">Nur Sauerstoff</button>
+</div><button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Merke:</span> Der größte Anteil der Luft ist Stickstoff. Nur ungefähr ein Fünftel ist Sauerstoff.</div><p class="feedback"></p></article>
+
+<article class="card" data-answer="2"><h3>Aufgabe A3: Welcher Nachweis zeigt Wasser?</h3>
+<div class="answers">
+<button class="answer">Kalkwasser wird trüb.</button><button class="answer">Ein glühender Span flammt auf.</button><button class="answer">Weißes Kupfersulfat wird blau.</button><button class="answer">Eine Porzellanschale wird schwarz.</button>
+</div><button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Tipp:</span> Wasserfreies Kupfersulfat ist weiß. Bei Kontakt mit Wasser verändert es seine Farbe.</div><p class="feedback"></p></article>
+
+<article class="card" data-answer="0"><h3>Aufgabe A4: Warum erlischt eine Kerze unter einem Glas?</h3>
+<div class="answers">
+<button class="answer">Der Sauerstoff im Glas wird verbraucht.</button><button class="answer">Das Wachs wird sofort kalt.</button><button class="answer">Der Stickstoff beginnt zu brennen.</button><button class="answer">Das Glas saugt die Flamme auf.</button>
+</div><button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Tipp:</span> Unter dem Glas kann keine neue Luft nachströmen. Überlege, welcher Luftbestandteil für die Verbrennung benötigt wird.</div><p class="feedback"></p></article>
+</section>
+
+<section id="b" class="level">
+<h2>Niveau B - Aufbau</h2>
+<p>Nutze dein Fachwissen und deute Beobachtungen.</p>
+
+<article class="card" data-answer="1"><h3>Aufgabe B1: Kalkwasser wird trüb. Welcher Stoff wurde nachgewiesen?</h3>
+<div class="answers"><button class="answer">Sauerstoff</button><button class="answer">Kohlenstoffdioxid</button><button class="answer">Wasser</button><button class="answer">Stickstoff</button></div>
+<button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Nachweis:</span> Kohlenstoffdioxid bildet mit Kalkwasser einen weißen Niederschlag. Dadurch wird die Flüssigkeit trüb.</div><p class="feedback"></p></article>
+
+<article class="card" data-answer="0"><h3>Aufgabe B2: Ein glühender Span flammt auf. Was folgt daraus?</h3>
+<div class="answers"><button class="answer">Im Gefäß befindet sich Sauerstoff.</button><button class="answer">Im Gefäß befindet sich Kohlenstoffdioxid.</button><button class="answer">Im Gefäß befindet sich nur Stickstoff.</button><button class="answer">Im Gefäß befindet sich Wasser.</button></div>
+<button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Tipp:</span> Das gesuchte Gas fördert Verbrennungen, brennt aber selbst nicht.</div><p class="feedback"></p></article>
+
+<article class="card" data-answer="2"><h3>Aufgabe B3: Welches Wortschema beschreibt die Kerzenverbrennung?</h3>
+<div class="answers"><button class="answer">Wachs → Sauerstoff + Wasser</button><button class="answer">Kohlenstoffdioxid + Wasser → Wachs</button><button class="answer">Wachs + Sauerstoff → Kohlenstoffdioxid + Wasser</button><button class="answer">Wachs + Stickstoff → Sauerstoff</button></div>
+<button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Merke:</span> Links vom Reaktionspfeil stehen die Edukte, rechts die Produkte.</div><p class="feedback"></p></article>
+
+<article class="card" data-answer="1"><h3>Aufgabe B4: Was zeigt schwarzer Ruß auf einer Porzellanschale?</h3>
+<div class="answers"><button class="answer">Wasser im Brennstoff</button><button class="answer">Kohlenstoff im Brennstoff</button><button class="answer">Stickstoff im Brennstoff</button><button class="answer">Sauerstoff im Brennstoff</button></div>
+<button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Tipp:</span> Ruß ist fein verteilter Kohlenstoff. Er entsteht bei unvollständiger Verbrennung.</div><p class="feedback"></p></article>
+</section>
+
+<section id="c" class="level">
+<h2>Niveau C - Erweiterung</h2>
+<p>Beurteile Versuche und wende das Teilchenmodell an.</p>
+
+<article class="card" data-answer="2"><h3>Aufgabe C1: Der Sauerstoffanteil sinkt von 21 % auf 16 %. Warum kann die Kerze erlöschen?</h3>
+<div class="answers"><button class="answer">Weil bei 16 % nur noch Stickstoff vorhanden ist.</button><button class="answer">Weil Sauerstoff bei 16 % nicht mehr existiert.</button><button class="answer">Weil die Sauerstoffkonzentration für eine stabile Flamme zu gering sein kann.</button><button class="answer">Weil Kohlenstoffdioxid zu Sauerstoff wird.</button></div>
+<button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Denkanstoß:</span> Eine Flamme braucht nicht nur irgendeine Menge Sauerstoff, sondern eine ausreichend hohe Sauerstoffkonzentration.</div><p class="feedback"></p></article>
+
+<article class="card" data-answer="1"><h3>Aufgabe C2: Welche Versuchskombination weist beide Verbrennungsprodukte einer Kerze nach?</h3>
+<div class="answers"><button class="answer">Spanprobe und Porzellanschale</button><button class="answer">Kalkwasserprobe und wasserfreies Kupfersulfat</button><button class="answer">Nur die Spanprobe</button><button class="answer">Nur eine Temperaturmessung</button></div>
+<button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Denkanstoß:</span> Gesucht sind Kohlenstoffdioxid und Wasser. Wähle für jeden Stoff den passenden Nachweis.</div><p class="feedback"></p></article>
+
+<article class="card" data-answer="0"><h3>Aufgabe C3: Welche Aussage beschreibt die Verbrennung im Teilchenmodell richtig?</h3>
+<div class="answers"><button class="answer">Teilchen der Edukte werden neu angeordnet und bilden Produktteilchen.</button><button class="answer">Alle Teilchen verschwinden vollständig.</button><button class="answer">Nur die Größe der Teilchen ändert sich.</button><button class="answer">Sauerstoffteilchen werden zu Stickstoffteilchen.</button></div>
+<button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Merke:</span> Bei einer chemischen Reaktion verschwinden keine Atome. Sie werden neu miteinander verbunden.</div><p class="feedback"></p></article>
+
+<article class="card"><h3>Aufgabe C4: Plane einen Kohlenstoffdioxid-Nachweis.</h3>
+<p><b>Beschreibe</b> Geräte, Durchführung und erwartete Beobachtung. Vergleiche danach mit der Musterlösung.</p>
+<textarea aria-label="Antwort zu Aufgabe C4" placeholder="Schreibe deine Planung hier hinein..."></textarea>
+<button class="helpbtn">Hilfekarte anzeigen</button><div class="help"><span class="key">Hilfeschritte:</span> 1. Sammle das Gas nach der Verbrennung. 2. Bringe es mit Kalkwasser in Kontakt. 3. Beschreibe die erwartete Veränderung.</div>
+<button class="modelbtn">Musterlösung prüfen</button><div class="help model"><span class="key">Musterlösung:</span> Geräte: Kerze, Glas oder Becherglas und Kalkwasser. Durchführung: Die Kerze unter dem Glas brennen lassen. Danach das aufgefangene Gas mit Kalkwasser in Kontakt bringen und schwenken. Beobachtung: Das Kalkwasser wird trüb. Damit ist Kohlenstoffdioxid nachgewiesen.</div></article>
+</section>
+
+<button id="reset">Alle Antworten zurücksetzen</button>
+</main>
+<footer>
+<p><b>Kernlehrplan-Bezug:</b> Chemie, Realschule NRW, Sekundarstufe I - chemische Reaktionen, Verbrennung, Luftbestandteile, Nachweise und Auswertung von Experimenten.</p>
+<p class="small">Die Seite speichert keine Namen oder persönlichen Daten. Die Auswertung erfolgt nur im Browser.</p>
+</footer>
+<script>
+let score=0; const scoreEl=document.getElementById('score');
+const cards=[...document.querySelectorAll('.card[data-answer]')]; document.getElementById('total').textContent=cards.length;
+function update(){scoreEl.textContent=score}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('.level').forEach(s=>s.classList.remove('active'));document.getElementById(btn.dataset.level).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}));
+cards.forEach(card=>{const answer=Number(card.dataset.answer);const buttons=[...card.querySelectorAll('.answer')];const feedback=card.querySelector('.feedback');
+ buttons.forEach((btn,i)=>btn.addEventListener('click',()=>{if(card.dataset.done==='1')return;buttons.forEach(b=>b.disabled=true);card.dataset.done='1';
+ if(i===answer){score++;feedback.textContent='Richtig!';feedback.className='feedback ok'}else{feedback.textContent='Noch nicht richtig. Die richtige Antwort ist: '+buttons[answer].textContent;feedback.className='feedback bad'}update();}));
+});
+document.querySelectorAll('.helpbtn').forEach(btn=>btn.addEventListener('click',()=>{const h=btn.nextElementSibling;h.classList.toggle('show');btn.textContent=h.classList.contains('show')?'Hilfekarte ausblenden':'Hilfekarte anzeigen'}));
+document.querySelectorAll('.modelbtn').forEach(btn=>btn.addEventListener('click',()=>{const m=btn.nextElementSibling;m.classList.toggle('show');btn.textContent=m.classList.contains('show')?'Musterlösung ausblenden':'Musterlösung prüfen'}));
+document.getElementById('reset').addEventListener('click',()=>{score=0;cards.forEach(card=>{delete card.dataset.done;card.querySelectorAll('.answer').forEach(b=>b.disabled=false);const f=card.querySelector('.feedback');f.textContent='';f.className='feedback'});document.querySelectorAll('textarea').forEach(t=>t.value='');update();});
+</script>
+</body>
+</html>
